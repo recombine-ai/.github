@@ -1,0 +1,67 @@
+[changelog]
+header = """
+# Changelog
+
+All notable changes to this project will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+"""
+body = """
+{% if version %}\
+## {{ version | trim_start_matches(pat="v") }} / {{ timestamp | date(format="%Y-%m-%d") }}
+{% else %}\
+## [Unreleased]
+{% endif %}\
+{% for group, commits in commits | group_by(attribute="group") %}
+### {{ group | striptags | trim | upper_first }}
+{% for commit in commits %}
+- {% if commit.scope %}**{{ commit.scope }}:** {% endif %}{{ commit.message | upper_first }}
+{% endfor %}
+{% endfor %}
+"""
+footer = ""
+trim = true
+
+[git]
+conventional_commits = true
+filter_unconventional = false
+split_commits = false
+commit_preprocessors = [
+    { pattern = '\s*\(#\d+\)', replace = "" },
+]
+commit_parsers = [
+    { message = "^feat", group = "Added" },
+    { message = "^add", group = "Added" },
+    { message = "^Add", group = "Added" },
+    { message = "^fix", group = "Fixed" },
+    { message = "^Fix", group = "Fixed" },
+    { message = "^refactor", group = "Changed" },
+    { message = "^Refactor", group = "Changed" },
+    { message = "^perf", group = "Changed" },
+    { message = "^update", group = "Changed" },
+    { message = "^Update", group = "Changed" },
+    { message = "^improve", group = "Changed" },
+    { message = "^Improve", group = "Changed" },
+    { message = "^doc", group = "Documentation" },
+    { message = "^Doc", group = "Documentation" },
+    { message = "^test", group = "Testing" },
+    { message = "^Test", group = "Testing" },
+    { message = "^ci", group = "CI/CD" },
+    { message = "^CI", group = "CI/CD" },
+    { message = "^chore", group = "Other" },
+    { message = "^remove", group = "Removed" },
+    { message = "^Remove", group = "Removed" },
+    { message = "^deprecate", group = "Deprecated" },
+    { message = "^Deprecate", group = "Deprecated" },
+    { message = "^security", group = "Security" },
+    { message = "^Security", group = "Security" },
+    { message = ".*", group = "Misc." },
+]
+filter_commits = false
+tag_pattern = "v[0-9].*"
+skip_tags = ""
+ignore_tags = ""
+topo_order = false
+sort_commits = "newest"
