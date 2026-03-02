@@ -34,6 +34,7 @@ commit_parsers = [
     { message = "^Update", group = "Changed" },
     { message = "^improve", group = "Changed" },
     { message = "^Improve", group = "Changed" },
+    { message = "^docs: Update changelog", skip = true },
     { message = "^doc", group = "Documentation" },
     { message = "^Doc", group = "Documentation" },
     { message = "^test", group = "Testing" },
